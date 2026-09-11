@@ -1,0 +1,37 @@
+body {
+    font-family: Arial, sans-serif;
+    width: 100%;
+    font-size: 14px;
+}
+.container {
+    background-color: #ffbbe0;
+    display: flex;
+    justify-content: space-around;
+    margin: 40px 40px 40px 40px;
+    align-items: center;
+    padding: 20px;
+}
+.self-photo {
+    width: 30%;
+}
+
+.text h2,
+.text p {
+    margin: 6px 0;
+    text-align: center;
+}
+
+.social-media {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+    margin-bottom: 20px;  
+    background-color: #f10085;
+    color: white;  
+    border-radius: 5px;
+}
+
+.interests {
+    display: flex;
+    justify-content: space-between;
+}

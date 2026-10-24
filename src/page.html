@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahla Nailah Salsabilla</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="page.css">
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        blush: '#ffe7eb',
+                        plum: '#861353',
+                        rose: '#ed5d9b',
+                    },
+                    fontFamily: {
+                        poppins: ['Poppins', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="m-0 bg-blush font-poppins">
+    <main class="relative overflow-hidden min-h-[1024px]">
+        <!-- background "What I build" band -->
+        <div class="absolute inset-x-0 top-[622px] h-[402px] bg-gradient-to-t from-rose from-[22.444%] to-plum"></div>
+
+        <div class="relative mx-auto h-[1024px] max-w-[1440px]">
+            <!-- intro -->
+            <section class="absolute left-[122px] top-[227px] w-[702px]">
+                <h1 class="reveal fade-left m-0 w-[520px] text-[40px] font-semibold text-plum">Sahla Nailah Salsabilla</h1>
+                <p class="typewriter mt-[18px] text-[22px] font-medium text-plum">
+                    I explore the intersection of design, software engineering, and AI. My focus is on mastering scalable backend systems, intelligent models, and intuitive user interfaces to understand the full product lifecycle.
+                </p>
+            </section>
+
+            <!-- what I build -->
+            <h2 class="reveal fade-left absolute left-[122px] top-[564px] m-0 w-[520px] text-[36px] font-semibold text-plum">What I build</h2>
+            <p class="reveal fade-up absolute left-[122px] top-[643px] m-0 w-[634px] text-[22px] font-bold text-blush" style="--delay: 200ms">
+                I turn these ideas into digital experiences that are both beautiful and functional. I build web applications, integrate AI-driven features, and craft seamless interfaces. My goal is to deliver software that is technically robust, highly maintainable, and genuinely useful to the end user.
+            </p>
+
+            <!-- photo on podium -->
+            <img src="assets/podium.svg" alt="" width="2409" height="853" class="reveal rise absolute left-[836px] top-[512px] block max-w-none">
+            <div class="reveal fade absolute left-[926px] top-[227px] h-[345px] w-[303px] bg-plum blur-[44.55px]" style="--delay: 700ms"></div>
+            <img src="assets/photo-shadow.svg" alt="" width="425.8" height="136.8" class="reveal fade absolute left-[865.1px] top-[498.1px] block max-w-none" style="--delay: 500ms">
+            <div class="reveal drop float absolute left-[926px] top-[227px] h-[345px] w-[303px] overflow-hidden rounded-2xl" style="--delay: 400ms">
+                <img src="assets/photo-figma.jpg" alt="Foto Sahla Nailah Salsabilla" class="absolute left-[0.12%] top-[-30.51%] h-[190.15%] w-full max-w-none">
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // add .is-visible when an element scrolls into view (once)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { rootMargin: '0px 0px -15% 0px' });
+
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+        // typewriter effect for the intro paragraph
+        const typewriter = document.querySelector('.typewriter');
+        const fullText = typewriter.textContent.trim().replace(/\s+/g, ' ');
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (!reduceMotion) {
+            typewriter.setAttribute('aria-label', fullText);
+            typewriter.textContent = '';
+            typewriter.classList.add('typing');
+
+            let i = 0;
+            const type = () => {
+                typewriter.textContent = fullText.slice(0, ++i);
+                if (i < fullText.length) {
+                    setTimeout(type, 25);
+                } else {
+                    setTimeout(() => typewriter.classList.remove('typing'), 2000);
+                }
+            };
+            setTimeout(type, 700); // start after the name has slid in
+        }
+    </script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 body {
-    font-family: "Quicksand", sans-serif;
+    font-family: "Arial", sans-serif;
     width: 100%;
     font-size: 14px;
     color: #f10085;
@@ -14,7 +14,7 @@ body {
     padding: 20px;
 }
 .self-photo {
-    width: 30%;
+    width: 35%;
     object-fit: cover;
     display: block;
 }
@@ -30,7 +30,9 @@ body {
 }
 
 h2 {
-    font-family: "Pacifico", cursive;
+    font-family: "quicksand", cursive;
+    font-weight: bold;
+    line-height: 2;
     color: #ffffff;
     /* Membuat teks berwarna putih dengan outline dan glow pink */
     text-shadow: 

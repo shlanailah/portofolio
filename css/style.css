@@ -783,6 +783,18 @@ button {
     var(--maroon);
   box-shadow: 0 10px 24px rgb(42 10 16 / 0.25);
   rotate: 4deg;
+  cursor: grab;
+  touch-action: pan-x;
+  user-select: none;
+}
+
+.film.is-dragging,
+.film.is-dragging * {
+  cursor: grabbing;
+}
+
+.film.is-dragging .polaroid {
+  transition: none;
 }
 
 .polaroid {
@@ -794,7 +806,7 @@ button {
   height: 290px;
   padding: 14px;
   background: #fff;
-  translate: 0 calc(var(--offset) * var(--step));
+  translate: 0 calc(var(--offset) * var(--step) + var(--drag, 0px));
   transition: translate 0.55s var(--ease);
 }
 
@@ -1014,6 +1026,7 @@ button {
       var(--holes) 0 calc(100% - 12px) / 100% 10px no-repeat,
       var(--maroon);
     rotate: 1.5deg;
+    touch-action: pan-y;
   }
 
   .polaroid {
@@ -1023,7 +1036,7 @@ button {
     width: 220px;
     height: 250px;
     padding: 12px;
-    translate: calc(var(--offset) * var(--step)) 0;
+    translate: calc(var(--offset) * var(--step) + var(--drag, 0px)) 0;
   }
 
   .polaroid-pick img {

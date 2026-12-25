@@ -173,4 +173,87 @@ frame.addEventListener("touchend", (event) => {
   if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(current + (dx < 0 ? 1 : -1));
 });
 
+/* Strip polaroid: gulir dengan roda mouse, atau tarik dengan mouse dan jari. */
+
+// Di layar lebar strip-nya tegak, di layar kecil mendatar. Batasnya sama dengan di style.css.
+const horizontalFilm = window.matchMedia("(max-width: 1040px)");
+
+let wheelTotal = 0;
+let lastWheelStep = 0;
+
+film.addEventListener("wheel", (event) => {
+  if (event.ctrlKey) return; // zoom browser
+  const useX = Math.abs(event.deltaX) > Math.abs(event.deltaY);
+  if (horizontalFilm.matches && !useX) return;
+
+  const delta = useX ? event.deltaX : event.deltaY;
+  const direction = Math.sign(delta);
+  const next = current + direction;
+  const justMoved = event.timeStamp - lastWheelStep < 450;
+
+  // Di proyek pertama dan terakhir, gulirannya diteruskan ke halaman.
+  if ((next < 0 || next >= total) && !justMoved) return;
+
+  event.preventDefault();
+  if (event.timeStamp - lastWheelStep < 250) return;
+  if (Math.sign(wheelTotal) !== direction) wheelTotal = 0;
+  wheelTotal += event.deltaMode === 0 ? delta : delta * 40;
+
+  if (Math.abs(wheelTotal) >= 40 && next >= 0 && next < total) {
+    wheelTotal = 0;
+    lastWheelStep = event.timeStamp;
+    show(next);
+  }
+}, { passive: false });
+
+let drag = null;
+let dragged = false;
+
+film.addEventListener("pointerdown", (event) => {
+  if (event.button !== 0) return;
+  const step = parseFloat(getComputedStyle(slides[0].polaroid).getPropertyValue("--step"));
+  drag = { id: event.pointerId, x: event.clientX, y: event.clientY, step, distance: 0 };
+  dragged = false;
+});
+
+film.addEventListener("pointermove", (event) => {
+  if (!drag || event.pointerId !== drag.id) return;
+  const distance = horizontalFilm.matches ? event.clientX - drag.x : event.clientY - drag.y;
+
+  if (!dragged) {
+    if (Math.abs(distance) < 8) return;
+    dragged = true;
+    film.setPointerCapture(event.pointerId);
+    film.classList.add("is-dragging");
+  }
+  const limit = drag.step * 2;
+  drag.distance = Math.max(-limit, Math.min(limit, distance));
+  film.style.setProperty("--drag", `${drag.distance}px`);
+});
+
+function endDrag(event) {
+  if (!drag || event.pointerId !== drag.id) return;
+  const moved = drag.distance / drag.step;
+  drag = null;
+  if (!dragged) return;
+
+  film.classList.remove("is-dragging");
+  film.style.removeProperty("--drag");
+  // Tarikan seperempat polaroid sudah cukup untuk pindah.
+  const steps = Math.sign(moved) * Math.floor(Math.abs(moved) + 0.75);
+  if (steps !== 0) show(current - steps);
+}
+
+film.addEventListener("pointerup", endDrag);
+film.addEventListener("pointercancel", endDrag);
+film.addEventListener("dragstart", (event) => event.preventDefault());
+
+// Melepas tarikan di atas polaroid atau link tidak dihitung sebagai klik.
+film.addEventListener("click", (event) => {
+  if (!dragged) return;
+  dragged = false;
+  event.preventDefault();
+  event.stopPropagation();
+}, true);
+
 show(0, false);
